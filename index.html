@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning Quiz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #111827;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .question-card {
+      background: #1f2937;
+      padding: 22px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border: 1px solid #334155;
+    }
+
+    .question-card h2 {
+      font-size: 20px;
+      margin-bottom: 15px;
+      color: #f8fafc;
+    }
+
+    .option {
+      display: block;
+      background: #0f172a;
+      border: 1px solid #475569;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #1e40af;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: #020617;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    #result {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 15px;
+      background: #020617;
+      border: 1px solid #38bdf8;
+      display: none;
+    }
+
+    .score {
+      font-size: 28px;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .feedback {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #1e293b;
+    }
+
+    .correct {
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .wrong {
+      color: #ef4444;
+      font-weight: bold;
+    }
+
+    .explanation {
+      color: #cbd5e1;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 15px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .question-card h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Machine Learning Quiz</h1>
+    <p class="subtitle">
+      Test your knowledge about Machine Learning, OpenCV, n8n, RAG, and AI score prediction.
+    </p>
+
+    <form id="quizForm">
+      <div class="question-card">
+        <h2>1. What is Machine Learning?</h2>
+        <label class="option">
+          <input type="radio" name="q1" value="a" />
+          A tool used only to design websites
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="b" />
+          A field of AI that allows computers to learn from data
+        </label>
+        <label class="option">
+          <input type="radio" name="q1" value="c" />
+          A computer virus
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>2. What is the difference between AI and Machine Learning?</h2>
+        <label class="option">
+          <input type="radio" name="q2" value="a" />
+          AI is broader, while Machine Learning is a part of AI
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="b" />
+          Machine Learning and AI are completely unrelated
+        </label>
+        <label class="option">
+          <input type="radio" name="q2" value="c" />
+          AI only works with images
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>3. Which type of Machine Learning uses labeled data?</h2>
+        <label class="option">
+          <input type="radio" name="q3" value="a" />
+          Supervised Learning
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="b" />
+          Unsupervised Learning
+        </label>
+        <label class="option">
+          <input type="radio" name="q3" value="c" />
+          Random Learning
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>4. What is Computer Vision?</h2>
+        <label class="option">
+          <input type="radio" name="q4" value="a" />
+          A field that helps computers understand images and videos
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="b" />
+          A tool used only for writing text
+        </label>
+        <label class="option">
+          <input type="radio" name="q4" value="c" />
+          A type of computer screen
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>5. What is OpenCV mainly used for?</h2>
+        <label class="option">
+          <input type="radio" name="q5" value="a" />
+          Computer vision tasks such as image and video analysis
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="b" />
+          Sending emails automatically
+        </label>
+        <label class="option">
+          <input type="radio" name="q5" value="c" />
+          Creating music
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>6. Is n8n a Machine Learning model by itself?</h2>
+        <label class="option">
+          <input type="radio" name="q6" value="a" />
+          Yes, it is always a Machine Learning model
+        </label>
+        <label class="option">
+          <input type="radio" name="q6" value="b" />
+          No, it is mainly a workflow automation tool
+        </label>
+        <label class="option">
+          <input type="radio" name="q6" value="c" />
+          No, it is a football team
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>7. How can n8n be used in an AI project?</h2>
+        <label class="option">
+          <input type="radio" name="q7" value="a" />
+          By connecting data, AI models, and applications in a workflow
+        </label>
+        <label class="option">
+          <input type="radio" name="q7" value="b" />
+          By replacing all programming languages
+        </label>
+        <label class="option">
+          <input type="radio" name="q7" value="c" />
+          By training football players
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>8. What does RAG mean?</h2>
+        <label class="option">
+          <input type="radio" name="q8" value="a" />
+          Random Artificial Game
+        </label>
+        <label class="option">
+          <input type="radio" name="q8" value="b" />
+          Retrieval-Augmented Generation
+        </label>
+        <label class="option">
+          <input type="radio" name="q8" value="c" />
+          Robot Automatic Generator
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>9. Why is RAG useful?</h2>
+        <label class="option">
+          <input type="radio" name="q9" value="a" />
+          It helps an AI answer using external documents or knowledge
+        </label>
+        <label class="option">
+          <input type="radio" name="q9" value="b" />
+          It makes computers slower
+        </label>
+        <label class="option">
+          <input type="radio" name="q9" value="c" />
+          It only works for images
+        </label>
+      </div>
+
+      <div class="question-card">
+        <h2>10. In the soccer prediction project, what does the model try to predict?</h2>
+        <label class="option">
+          <input type="radio" name="q10" value="a" />
+          The weather
+        </label>
+        <label class="option">
+          <input type="radio" name="q10" value="b" />
+          The possible score and winner of a match
+        </label>
+        <label class="option">
+          <input type="radio" name="q10" value="c" />
+          The color of the team jerseys
+        </label>
+      </div>
+
+      <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+    </form>
+
+    <div id="result"></div>
+
+    <div class="footer">
+      Machine Learning Presentation Quiz | Created for an English Class Project
+    </div>
+  </div>
+
+  <script>
+    const answers = {
+      q1: {
+        correct: "b",
+        explanation: "Machine Learning is a field of Artificial Intelligence that allows computers to learn from data."
+      },
+      q2: {
+        correct: "a",
+        explanation: "Artificial Intelligence is the general field, and Machine Learning is one important part of AI."
+      },
+      q3: {
+        correct: "a",
+        explanation: "Supervised Learning uses labeled data, such as examples with correct answers."
+      },
+      q4: {
+        correct: "a",
+        explanation: "Computer Vision helps computers understand visual information such as images and videos."
+      },
+      q5: {
+        correct: "a",
+        explanation: "OpenCV is mainly used for computer vision tasks like face detection, object detection, and image processing."
+      },
+      q6: {
+        correct: "b",
+        explanation: "n8n is not a Machine Learning model. It is mainly used to automate workflows and connect applications."
+      },
+      q7: {
+        correct: "a",
+        explanation: "n8n can connect user input, AI models, databases, and other applications in one automated workflow."
+      },
+      q8: {
+        correct: "b",
+        explanation: "RAG means Retrieval-Augmented Generation."
+      },
+      q9: {
+        correct: "a",
+        explanation: "RAG improves AI answers by using external information before generating a response."
+      },
+      q10: {
+        correct: "b",
+        explanation: "The soccer prediction project uses Machine Learning to estimate the score and possible winner of a match."
+      }
+    };
+
+    function checkAnswers() {
+      let score = 0;
+      let resultHTML = "";
+
+      for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+
+        if (selected && selected.value === answers[question].correct) {
+          score++;
+          resultHTML += `
+            <div class="feedback">
+              <p class="correct">Question ${question.substring(1)}: Correct</p>
+              <p class="explanation">${answers[question].explanation}</p>
+            </div>
+          `;
+        } else {
+          resultHTML += `
+            <div class="feedback">
+              <p class="wrong">Question ${question.substring(1)}: Wrong</p>
+              <p class="explanation">${answers[question].explanation}</p>
+            </div>
+          `;
+        }
+      }
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.style.display = "block";
+
+      resultDiv.innerHTML = `
+        <div class="score">Your Score: ${score}/10</div>
+        ${getFinalMessage(score)}
+        ${resultHTML}
+        <button onclick="restartQuiz()">Try Again</button>
+      `;
+
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function getFinalMessage(score) {
+      if (score >= 8) {
+        return `<p class="explanation" style="text-align:center;">Excellent! You understood the presentation very well.</p>`;
+      } else if (score >= 5) {
+        return `<p class="explanation" style="text-align:center;">Good job! Review a few concepts and try again.</p>`;
+      } else {
+        return `<p class="explanation" style="text-align:center;">Keep practicing! Review the presentation and try again.</p>`;
+      }
+    }
+
+    function restartQuiz() {
+      document.getElementById("quizForm").reset();
+      document.getElementById("result").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
